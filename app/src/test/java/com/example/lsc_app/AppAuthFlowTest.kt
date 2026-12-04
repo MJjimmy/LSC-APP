@@ -37,7 +37,7 @@ class AppAuthFlowTest {
         assertNull(AppAuthFlow.exchangeBody(callback,null,now+100))
     }
     @Test fun unexpectedReturnAndDuplicateParametersAreRejected() {
-        assertNull(AppAuthFlow.exchangeBody(callback.replace("lscapp://auth","https://lsc.up.railway.app"),pending,now))
+        assertNull(AppAuthFlow.exchangeBody(callback.replace("lscapp://auth","https://lsc-tkf1.onrender.com"),pending,now))
         assertNull(AppAuthFlow.exchangeBody(callback + "&code=" + code,pending,now))
         assertNull(AppAuthFlow.exchangeBody(callback.replace(code,"short"),pending,now))
     }

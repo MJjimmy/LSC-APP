@@ -4,16 +4,16 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class WebRequestPolicyTest {
-    private val home = "https://lsc.up.railway.app"
+    private val home = "https://lsc-tkf1.onrender.com"
     @Test fun postRequiresSameMainFrameAuthority() {
         assertTrue(WebRequestPolicy.isRequestAllowed("$home/login.php", true, "POST"))
         assertFalse(WebRequestPolicy.isRequestAllowed("https://evil.example/", true, "POST"))
     }
     @Test fun redirectsHaveNoMainFrameAuthorityExemption() {
-        listOf("https://accounts.google.com/", "https://fonts.googleapis.com/css2", "http://lsc.up.railway.app/",
-            "https://lsc.up.railway.app.evil.example/", "https://lsc.up.railway.app@evil.example/",
-            "https://evil.example@lsc.up.railway.app/", "https://lsc.up.railway.app:444/", "file:///tmp/a",
-            "data:text/html,hello", "javascript:alert(1)", "https://lsc.up.railway.app\\@evil.example/")
+        listOf("https://accounts.google.com/", "https://fonts.googleapis.com/css2", "http://lsc-tkf1.onrender.com/",
+            "https://lsc-tkf1.onrender.com.evil.example/", "https://lsc-tkf1.onrender.com@evil.example/",
+            "https://evil.example@lsc-tkf1.onrender.com/", "https://lsc-tkf1.onrender.com:444/", "file:///tmp/a",
+            "data:text/html,hello", "javascript:alert(1)", "https://lsc-tkf1.onrender.com\\@evil.example/")
             .forEach { assertFalse(it, WebRequestPolicy.isMainFrameAllowed(it)) }
         assertTrue(WebRequestPolicy.isMainFrameAllowed("$home:443/help.php#section"))
     }

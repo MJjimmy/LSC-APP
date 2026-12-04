@@ -6,7 +6,7 @@ Kotlin/XML Android client for the existing LSC PHP website.
 
 - Working application source: `master` (the repository default branch).
 - Android application ID: `com.example.lsc_app` (the existing installed package, unchanged).
-- Backend: `https://lsc.up.railway.app`.
+- Backend: `https://lsc-tkf1.onrender.com`.
 - Google sign-in opens the system browser and returns through a state/verifier-bound, one-time session exchange. Google and email-provider credentials stay on the server.
 
 ## Build and test

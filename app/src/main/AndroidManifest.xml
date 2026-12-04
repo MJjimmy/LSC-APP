@@ -39,7 +39,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="lsc.up.railway.app" android:path="/invite.php" />
+                <data android:scheme="https" android:host="lsc-tkf1.onrender.com" android:path="/invite.php" />
             </intent-filter>
 
         </activity>

@@ -5,25 +5,25 @@ import org.junit.Test
 
 class AppRoutesTest {
     @Test fun createAccountOpensRegistrationDirectly() {
-        assertEquals("https://lsc.up.railway.app/register.php?app=android", AppRoutes.authUrl(true))
+        assertEquals("https://lsc-tkf1.onrender.com/register.php?app=android", AppRoutes.authUrl(true))
     }
     @Test fun existingAccountOpensSignInDirectly() {
-        assertEquals("https://lsc.up.railway.app/login.php?app=android", AppRoutes.authUrl(false))
+        assertEquals("https://lsc-tkf1.onrender.com/login.php?app=android", AppRoutes.authUrl(false))
     }
     @Test fun helpOpensSharedPageInAndroidMode() {
-        assertEquals("https://lsc.up.railway.app/help.php?app=android", AppRoutes.helpUrl())
+        assertEquals("https://lsc-tkf1.onrender.com/help.php?app=android", AppRoutes.helpUrl())
     }
     @Test fun helpIsNotALandingPage() {
-        assertFalse(AppRoutes.isLandingPage("https://lsc.up.railway.app/help.php"))
+        assertFalse(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/help.php"))
         assertFalse(AppRoutes.isLandingPage(AppRoutes.helpUrl()))
     }
     @Test fun websiteLandingRoutesReturnToNativeWelcome() {
-        assertTrue(AppRoutes.isLandingPage("https://lsc.up.railway.app/"))
-        assertTrue(AppRoutes.isLandingPage("https://lsc.up.railway.app/index.php?logged_out=1"))
+        assertTrue(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/"))
+        assertTrue(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/index.php?logged_out=1"))
     }
     @Test fun applicationPagesStayInsideTheApp() {
-        assertFalse(AppRoutes.isLandingPage("https://lsc.up.railway.app/dashboard.php"))
-        assertFalse(AppRoutes.isLandingPage("https://lsc.up.railway.app/login.php?app=android"))
-        assertFalse(AppRoutes.isLandingPage("https://lsc.up.railway.app/register.php?app=android"))
+        assertFalse(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/dashboard.php"))
+        assertFalse(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/login.php?app=android"))
+        assertFalse(AppRoutes.isLandingPage("https://lsc-tkf1.onrender.com/register.php?app=android"))
     }
 }

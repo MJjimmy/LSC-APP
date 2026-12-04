@@ -10,7 +10,7 @@ internal object WebRequestPolicy {
             it.rawUserInfo == null && (it.port == -1 || it.port == 443) }
     }
 
-    private val trustedHosts = setOf("lsc.up.railway.app", "lsc.jkskinetics.co.za")
+    private val trustedHosts = setOf("lsc-tkf1.onrender.com", "lsc.jkskinetics.co.za")
 
     fun isMainFrameAllowed(url: String): Boolean =
         httpsUri(url)?.host?.lowercase(java.util.Locale.ROOT) in trustedHosts

@@ -43,7 +43,7 @@ class AppNavigationTest {
         assertEquals(invite, AppNavigation.invitationLink(invite))
         for (bad in listOf(invite+"&code=private", invite+"#fragment", invite.replace("https:", "http:"),
             invite.replace("/invite.php", "/%69nvite.php"), invite.replace("token=", "token=short"),
-            invite.replace("lsc.up.railway.app", "lsc.up.railway.app.evil.example"),
+            invite.replace("lsc-tkf1.onrender.com", "lsc-tkf1.onrender.com.evil.example"),
             invite.replace("https://", "https://user@"), invite.replace(".app/", ".app:8443/")))
             assertNull(bad, AppNavigation.invitationLink(bad))
     }

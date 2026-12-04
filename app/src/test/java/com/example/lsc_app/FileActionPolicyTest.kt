@@ -67,12 +67,12 @@ class FileActionPolicyTest {
     }
 
     @Test fun onlyExactHttpsBackendCanPerformFileActions() {
-        assertTrue(FileActionPolicy.isTrusted("https://lsc.up.railway.app/files/a?x=1"))
-        assertTrue(FileActionPolicy.isTrusted("https://LSC.up.railway.app:443/a"))
-        listOf("http://lsc.up.railway.app/a", "https://lsc.up.railway.app:444/a",
-            "https://user@lsc.up.railway.app/a", "https://lsc.up.railway.app.evil/a",
-            "https://evil/a", "file:///a", "https://lsc.up.railway.app\\@evil/a",
-            "https://lsc.up.railway.app/a#fragment", "not a url").forEach {
+        assertTrue(FileActionPolicy.isTrusted("https://lsc-tkf1.onrender.com/files/a?x=1"))
+        assertTrue(FileActionPolicy.isTrusted("https://lsc-tkf1.onrender.com:443/a"))
+        listOf("http://lsc-tkf1.onrender.com/a", "https://lsc-tkf1.onrender.com:444/a",
+            "https://user@lsc-tkf1.onrender.com/a", "https://lsc-tkf1.onrender.com.evil/a",
+            "https://evil/a", "file:///a", "https://lsc-tkf1.onrender.com\\@evil/a",
+            "https://lsc-tkf1.onrender.com/a#fragment", "not a url").forEach {
             assertFalse(it, FileActionPolicy.isTrusted(it))
         }
     }

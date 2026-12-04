@@ -5,7 +5,7 @@ import org.junit.Test
 
 class CustomHostPolicyTest {
     @Test fun trustedHostsDoNotShareNativeDownloadOrCookieAuthority() {
-        val railway = "https://lsc.up.railway.app/download.php"
+        val railway = "https://lsc-tkf1.onrender.com/download.php"
         val custom = "https://lsc.jkskinetics.co.za/download.php"
         assertFalse(WebRequestPolicy.sameOrigin(railway, custom))
         assertTrue(WebRequestPolicy.sameOrigin(custom, "https://LSC.JKSKINETICS.CO.ZA:443/file.pdf"))
@@ -20,7 +20,7 @@ class CustomHostPolicyTest {
         val custom = "https://lsc.jkskinetics.co.za"
         assertTrue(WebRequestPolicy.isMainFrameAllowed("$custom/login.php"))
         assertTrue(FileActionPolicy.isTrusted("$custom/report.pdf"))
-        assertEquals("https://lsc.up.railway.app", AppRoutes.BASE_URL)
+        assertEquals("https://lsc-tkf1.onrender.com", AppRoutes.BASE_URL)
         for (bad in listOf("http://lsc.jkskinetics.co.za/", "https://jkskinetics.co.za/",
             "https://www.jkskinetics.co.za/", "https://other.jkskinetics.co.za/",
             "https://lsc.jkskinetics.co.za.evil.example/", "https://lsc.jkskinetics.co.za:444/",
