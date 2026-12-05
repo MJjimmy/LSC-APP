@@ -52,11 +52,13 @@ internal object AppNavigation {
     fun invitationLink(url: String): String? {
         val uri = runCatching { URI(url) }.getOrNull() ?: return null
         if (!WebRequestPolicy.isMainFrameAllowed(url)) return null
-        if (uri.scheme?.equals("https", ignoreCase = true) != true) return null
+        if (!uri.scheme.equals("https", ignoreCase = true)) return null
         if (uri.rawUserInfo != null || (uri.port != -1 && uri.port != 443)) return null
         if (uri.host?.lowercase(java.util.Locale.ROOT) != "lsc-tkf1.onrender.com") return null
+        if (uri.rawAuthority != "lsc-tkf1.onrender.com" && uri.rawAuthority != "lsc-tkf1.onrender.com:443") return null
         if (uri.rawPath != "/invite.php") return null
-        if (uri.rawFragment != null || uri.rawQuery?.matches(Regex("token=[a-f0-9]{64}")) != true) return null
+        if (uri.rawFragment != null) return null
+        if (uri.rawQuery?.matches(Regex("token=[a-f0-9]{64}")) != true) return null
         return url
     }
 
